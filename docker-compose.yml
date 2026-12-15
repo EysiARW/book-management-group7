@@ -1,0 +1,2 @@
+# Skeleton docker-compose.yml — full services configured on feature/docker-setup (Issue #1)
+services: {}
