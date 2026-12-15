@@ -15,6 +15,7 @@ if (!defined('BOOK_LIST_VIEW')) {
 }
 
 require_once __DIR__ . '/../classes/BookFinder.php';
+require_once __DIR__ . '/../classes/CategoryManager.php';
 
 $h = static fn(mixed $value): string => htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
 
@@ -24,13 +25,23 @@ if (mb_strlen($searchTerm) > 100) {
     $searchTerm = mb_substr($searchTerm, 0, 100);
 }
 
+// ?category_id= filter; only a positive whole number counts, anything else means "All categories"
+$rawCategory = $_GET['category_id'] ?? '';
+$categoryId  = is_string($rawCategory) && ctype_digit($rawCategory) && (int) $rawCategory > 0
+    ? (int) $rawCategory
+    : null;
+
 try {
-    $books = (new BookFinder())->search($searchTerm);
+    $categories = (new CategoryManager())->getAll();
+    $books      = (new BookFinder())->search($searchTerm, $categoryId);
 } catch (PDOException $e) {
     error_log('Book list failed: ' . $e->getMessage());
-    $books = [];
+    $categories = [];
+    $books      = [];
     echo '<div class="alert alert-error" role="alert">Books could not be loaded. Please try again.</div>';
 }
+
+$isFiltered = $searchTerm !== '' || $categoryId !== null;
 
 // Delete is POST-only (books/delete.php); this token matches the one Edit Book stores in the session.
 if (empty($_SESSION['csrf_token'])) {
@@ -41,8 +52,16 @@ $csrfToken = $_SESSION['csrf_token'];
 <form method="get" action="/index.php" class="search-bar" role="search">
     <input type="search" name="q" value="<?= $h($searchTerm) ?>"
            placeholder="Search by title or author" aria-label="Search by title or author" maxlength="100">
+    <select name="category_id" aria-label="Filter by category">
+        <option value="">All categories</option>
+        <?php foreach ($categories as $category): ?>
+            <option value="<?= (int) $category['id'] ?>"<?= $categoryId === (int) $category['id'] ? ' selected' : '' ?>>
+                <?= $h($category['name']) ?> (<?= (int) $category['book_count'] ?>)
+            </option>
+        <?php endforeach; ?>
+    </select>
     <button type="submit" class="btn btn-primary">Search</button>
-    <?php if ($searchTerm !== ''): ?>
+    <?php if ($isFiltered): ?>
         <a class="btn btn-secondary" href="/index.php">Clear</a>
     <?php endif; ?>
 </form>
@@ -61,6 +80,17 @@ $csrfToken = $_SESSION['csrf_token'];
             </tr>
         </thead>
         <tbody>
+        <?php if ($books === []): ?>
+            <tr>
+                <td colspan="7" class="empty-state">
+                    <?php if ($isFiltered): ?>
+                        No books match your search. <a href="/index.php">Show all books</a>
+                    <?php else: ?>
+                        No books yet. <a href="/books/add.php">Add the first book</a>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endif; ?>
         <?php foreach ($books as $book): ?>
             <tr>
                 <td><?= $h($book['title']) ?></td>

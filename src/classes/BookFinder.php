@@ -40,23 +40,34 @@ class BookFinder
     }
 
     /**
-     * Fetch books whose title or author contains $term (case-insensitive).
-     * An empty term returns every book.
+     * Fetch books whose title or author contains $term (case-insensitive),
+     * optionally only those in one category.
+     * An empty term and a null category return every book.
      *
      * @return array<int, array<string, mixed>>
      */
-    public function search(string $term): array
+    public function search(string $term, ?int $categoryId = null): array
     {
-        $sql    = self::BASE_SELECT;
+        $where  = [];
         $params = [];
 
         $term = trim($term);
         if ($term !== '') {
             // Escape LIKE wildcards so a search for "100%" matches the text, not everything
             $like = '%' . addcslashes($term, '%_\\') . '%';
-            $sql .= ' WHERE (b.title LIKE :title_term OR b.author LIKE :author_term)';
+            $where[] = '(b.title LIKE :title_term OR b.author LIKE :author_term)';
             $params[':title_term']  = $like;
             $params[':author_term'] = $like;
+        }
+
+        if ($categoryId !== null) {
+            $where[] = 'b.category_id = :category_id';
+            $params[':category_id'] = $categoryId;
+        }
+
+        $sql = self::BASE_SELECT;
+        if ($where !== []) {
+            $sql .= ' WHERE ' . implode(' AND ', $where);
         }
 
         $stmt = $this->pdo->prepare($sql . ' ORDER BY b.title ASC, b.id ASC');
