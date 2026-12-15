@@ -58,7 +58,7 @@ try {
 
 if ($book === null) {
     $_SESSION['flash_error'] = "Book #{$bookId} was not found.";
-    header('Location: /index.php?status=not_found');
+    header('Location: /index.php?error=notfound');
     exit;
 }
 
