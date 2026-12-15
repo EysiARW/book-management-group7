@@ -54,6 +54,30 @@ class CategoryManager
     }
 
     /**
+     * Validate submitted category form input and return cleaned values plus any field errors.
+     *
+     * @return array{data: array{name: string}, errors: array<string, string>}
+     */
+    public function validate(array $input): array
+    {
+        $errors = [];
+        $name = trim((string) ($input['name'] ?? ''));
+
+        if ($name === '') {
+            $errors['name'] = 'Category name is required.';
+        } elseif (mb_strlen($name) > 100) {
+            $errors['name'] = 'Category name must be 100 characters or fewer.';
+        } elseif ($this->existsByName($name)) {
+            $errors['name'] = 'A category with this name already exists.';
+        }
+
+        return [
+            'data'   => ['name' => $name],
+            'errors' => $errors,
+        ];
+    }
+
+    /**
      * Check whether a category with the given name already exists (case-insensitive).
      */
     public function existsByName(string $name): bool
