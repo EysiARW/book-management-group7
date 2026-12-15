@@ -26,6 +26,16 @@ The project was built by six members in one shared repository, using feature bra
 - Delete only works through a POST form that carries a session token; opening `/books/delete.php` as a link deletes nothing.
 - `.env` is in `.gitignore`; only `.env.example` (safe development defaults) is committed.
 
+## Screenshots
+
+| Book list | Search and filter |
+| :---: | :---: |
+| ![Book list](docs/screenshots/book-list.png) | ![Search by title or author and filter by category](docs/screenshots/book-list-search-filter.png) |
+| **Add Book** | **Edit Book** |
+| ![Add Book form](docs/screenshots/add-book.png) | ![Edit Book form, pre-filled](docs/screenshots/edit-book.png) |
+| **Delete confirmation** | **Categories** |
+| ![Confirmation pop-up before deleting a book](docs/screenshots/delete-confirm.png) | ![Categories page with the add form and list](docs/screenshots/categories.png) |
+
 ## Tech Stack
 
 - PHP 8.2 with Apache (`php:8.2-apache` + `pdo`, `pdo_mysql`, `mysqli`)
@@ -119,3 +129,24 @@ book-management-group7/
 | Cosme, Liuri Lien | [@liuriliencosme-hue](https://github.com/liuriliencosme-hue) | QA / Documentation | Delete Book, clean-room QA test, `README.md`, Merge Conflict Log | #8, #10 |
 
 **How we worked:** every change went through its own branch (`feature/...`, `fix/...`, `docs/...`) and a Pull Request with `Closes #<issue>`. `main` is protected: a PR needs at least one approval, and nobody pushes to `main` directly. Reviews followed a ring: Andrei reviews Liuri, Liuri reviews Kian, Kian reviews James, James reviews Kim, Kim reviews Mikaela, and Mikaela reviews Andrei.
+
+## QA Test Results
+
+Clean-room test by Cosme, Liuri Lien on 2026-12-15 (Issue #10). The database was wiped first, so this is what a teammate sees on a fresh computer:
+
+```bash
+git checkout main && git pull origin main
+docker compose down -v
+docker compose up -d --build
+git log --all --full-history -- .env
+```
+
+| # | Check | What was done | Result |
+| :--- | :--- | :--- | :--- |
+| 1 | Startup | `docker compose up -d --build` on an empty database, no manual steps | Pass: 8 sample books and 5 categories load; app and phpMyAdmin both open |
+| 2 | Categories | Add "Poetry", then add "poetry" again | Pass: first one is added; the duplicate shows "A category with this name already exists." |
+| 3 | Add Book | Add *The Hobbit* with ISBN `978-0-547-92822-7`, then add another book with the same ISBN | Pass: the book appears in the list; the duplicate shows "A book with this ISBN already exists." |
+| 4 | Search / Filter | Search "hobbit" (title) and "harari" (author), filter by Biography, search "zzz" | Pass: 1, 1 and 2 results; no match shows "No books match your search." |
+| 5 | Edit Book | Change the title and quantity, save, then refresh the page | Pass: the changes are saved in MySQL and stay after refresh |
+| 6 | Delete & safety | Delete → Cancel, then Delete → OK; add a book titled `<b>Tag</b>`; open `/books/delete.php` as a link | Pass: Cancel keeps the book, OK deletes it; the title shows as plain text; the link returns 405 and deletes nothing |
+| 7 | No secrets | `git log --all --full-history -- .env` | Pass: prints nothing (`.env` was never committed) |
