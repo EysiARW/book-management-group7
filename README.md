@@ -193,3 +193,4 @@ git log --all --full-history -- .env
 | 5 | Edit Book | Change the title and quantity, save, then refresh the page | Pass: the changes are saved in MySQL and stay after refresh |
 | 6 | Delete & safety | Delete → Cancel, then Delete → OK; add a book titled `<b>Tag</b>`; open `/books/delete.php` as a link | Pass: Cancel keeps the book, OK deletes it; the title shows as plain text; the link returns 405 and deletes nothing |
 | 7 | No secrets | `git log --all --full-history -- .env` | Pass: prints nothing (`.env` was never committed) |
+| 8 | Edit with a bad ID | Open `/books/edit.php?id=abc` and `/books/edit.php?id=99999` | Bug found: both go back to the book list with no error message. Reported as [Issue #25](https://github.com/EysiARW/book-management-group7/issues/25) |
