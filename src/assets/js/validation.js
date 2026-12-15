@@ -63,7 +63,7 @@
             return '';
         },
         year_published: function (v) {
-            if (v === '') return 'Year published is required.';
+            if (v === '') return '';
             if (!/^\d+$/.test(v)) return 'Year must be a whole number.';
             var year = parseInt(v, 10);
             if (year < 1 || year > CURRENT_YEAR) return 'Year must be between 1 and ' + CURRENT_YEAR + '.';
@@ -72,7 +72,6 @@
         quantity: function (v) {
             if (v === '') return 'Quantity is required.';
             if (!/^\d+$/.test(v)) return 'Quantity must be a whole number.';
-            if (parseInt(v, 10) < 1) return 'Quantity must be at least 1.';
             return '';
         }
     };
