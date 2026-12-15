@@ -40,7 +40,7 @@ $rawId = $_SERVER['REQUEST_METHOD'] === 'POST'
 
 if (!is_string($rawId) || !ctype_digit($rawId) || (int) $rawId <= 0) {
     $_SESSION['flash_error'] = 'Invalid or missing book ID.';
-    header('Location: /index.php?status=invalid_id');
+    header('Location: /index.php?error=invalid');
     exit;
 }
 
@@ -58,7 +58,7 @@ try {
 
 if ($book === null) {
     $_SESSION['flash_error'] = "Book #{$bookId} was not found.";
-    header('Location: /index.php?status=not_found');
+    header('Location: /index.php?error=notfound');
     exit;
 }
 
