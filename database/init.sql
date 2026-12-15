@@ -32,3 +32,22 @@ CREATE TABLE IF NOT EXISTS books (
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Seed data: 5 categories (ids 1-5 on a fresh database, in this order)
+INSERT INTO categories (name) VALUES
+    ('Fiction'),
+    ('Computer Science'),
+    ('History'),
+    ('Science'),
+    ('Biography');
+
+-- Seed data: 8 sample books (Pride and Prejudice, 1813, shows why year is SMALLINT)
+INSERT INTO books (title, author, isbn, category_id, year_published, quantity) VALUES
+    ('To Kill a Mockingbird',                 'Harper Lee',                '9780061120084', 1, 1960, 5),
+    ('Pride and Prejudice',                   'Jane Austen',               '9780141439518', 1, 1813, 3),
+    ('Clean Code',                            'Robert C. Martin',          '9780132350884', 2, 2008, 4),
+    ('The Pragmatic Programmer',              'Andrew Hunt, David Thomas', '9780201616224', 2, 1999, 2),
+    ('Sapiens: A Brief History of Humankind', 'Yuval Noah Harari',         '9780062316097', 3, 2011, 6),
+    ('A Brief History of Time',               'Stephen Hawking',           '9780553380163', 4, 1988, 3),
+    ('Steve Jobs',                            'Walter Isaacson',           '9781451648539', 5, 2011, 2),
+    ('The Diary of a Young Girl',             'Anne Frank',                '9780553296983', 5, 1947, 4);
