@@ -22,26 +22,35 @@ $old = [
     'quantity'       => '1',
 ];
 
+$errors = []; // field name => error message
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach (array_keys($old) as $field) {
         $old[$field] = trim((string) ($_POST[$field] ?? ''));
     }
 
-    try {
-        $creator->create([
-            'title'          => $old['title'],
-            'author'         => $old['author'],
-            'isbn'           => $old['isbn'],
-            'category_id'    => (int) $old['category_id'],
-            'year_published' => $old['year_published'] === '' ? null : (int) $old['year_published'],
-            'quantity'       => (int) $old['quantity'],
-        ]);
+    $result = $creator->validate($_POST);
+    $errors = $result['errors'];
 
-        header('Location: /index.php?status=added');
-        exit;
-    } catch (PDOException $e) {
-        error_log('Add book failed: ' . $e->getMessage());
-        $errorMessage = 'The book could not be saved. Please check the form and try again.';
+    if ($errors === []) {
+        try {
+            $creator->create($result['data']);
+
+            header('Location: /index.php?status=added');
+            exit;
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                // Someone saved the same ISBN at the same moment: the UNIQUE key caught it
+                $errors['isbn'] = 'A book with this ISBN already exists.';
+            } else {
+                error_log('Add book failed: ' . $e->getMessage());
+                $errorMessage = 'The book could not be saved. Please try again.';
+            }
+        }
+    }
+
+    if ($errors !== [] && !isset($errorMessage)) {
+        $errorMessage = 'Please fix the highlighted fields below.';
     }
 }
 
@@ -53,6 +62,18 @@ function e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
+
+/** Red border class for a field that failed validation. */
+function invalidClass(array $errors, string $field): string
+{
+    return isset($errors[$field]) ? ' class="invalid"' : '';
+}
+
+/** Error message shown under a field that failed validation. */
+function fieldError(array $errors, string $field): string
+{
+    return isset($errors[$field]) ? '<p class="field-error">' . e($errors[$field]) . '</p>' : '';
+}
 ?>
 <div class="page-header">
     <h1>Add Book</h1>
@@ -62,22 +83,25 @@ function e(string $value): string
 <form method="post" action="/books/add.php" class="form-card">
     <div class="form-group">
         <label for="title">Title</label>
-        <input type="text" id="title" name="title" maxlength="255" required value="<?= e($old['title']) ?>">
+        <input type="text" id="title" name="title" maxlength="255" required value="<?= e($old['title']) ?>"<?= invalidClass($errors, 'title') ?>>
+        <?= fieldError($errors, 'title') ?>
     </div>
 
     <div class="form-group">
         <label for="author">Author</label>
-        <input type="text" id="author" name="author" maxlength="255" required value="<?= e($old['author']) ?>">
+        <input type="text" id="author" name="author" maxlength="255" required value="<?= e($old['author']) ?>"<?= invalidClass($errors, 'author') ?>>
+        <?= fieldError($errors, 'author') ?>
     </div>
 
     <div class="form-group">
         <label for="isbn">ISBN</label>
-        <input type="text" id="isbn" name="isbn" maxlength="20" required value="<?= e($old['isbn']) ?>">
+        <input type="text" id="isbn" name="isbn" maxlength="20" required placeholder="e.g. 978-0-13-235088-4" value="<?= e($old['isbn']) ?>"<?= invalidClass($errors, 'isbn') ?>>
+        <?= fieldError($errors, 'isbn') ?>
     </div>
 
     <div class="form-group">
         <label for="category_id">Category</label>
-        <select id="category_id" name="category_id" required>
+        <select id="category_id" name="category_id" required<?= invalidClass($errors, 'category_id') ?>>
             <option value="">-- Choose a category --</option>
             <?php foreach ($categories as $category): ?>
                 <option value="<?= (int) $category['id'] ?>"
@@ -86,16 +110,19 @@ function e(string $value): string
                 </option>
             <?php endforeach; ?>
         </select>
+        <?= fieldError($errors, 'category_id') ?>
     </div>
 
     <div class="form-group">
         <label for="year_published">Year Published</label>
-        <input type="number" id="year_published" name="year_published" min="1" max="<?= date('Y') ?>" value="<?= e($old['year_published']) ?>">
+        <input type="number" id="year_published" name="year_published" min="1" max="<?= date('Y') ?>" value="<?= e($old['year_published']) ?>"<?= invalidClass($errors, 'year_published') ?>>
+        <?= fieldError($errors, 'year_published') ?>
     </div>
 
     <div class="form-group">
         <label for="quantity">Quantity</label>
-        <input type="number" id="quantity" name="quantity" min="0" required value="<?= e($old['quantity']) ?>">
+        <input type="number" id="quantity" name="quantity" min="0" required value="<?= e($old['quantity']) ?>"<?= invalidClass($errors, 'quantity') ?>>
+        <?= fieldError($errors, 'quantity') ?>
     </div>
 
     <div class="form-actions">
