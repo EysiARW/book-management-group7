@@ -12,7 +12,7 @@
 
 | Member name | Role | Assigned tasks / features | Branch name(s) | Target date |
 | :--- | :--- | :--- | :--- | :--- |
-| Capoy, Andrei (`@EysiARW`) | Project Lead / Repo Maintainer | Repo setup, `PLAN.md`, branch protection, Projects board, List Books & Search/Filter (#5) | `feature/list-search-books`, `feature/title-update-a`, `docs/update-plan` | 2026-12-15 |
+| Capoy, Andrei (`@EysiARW`) | Project Lead / Repo Maintainer | Created the initial project structure (folders `src/` (`assets/css`, `assets/js`, `books`, `categories`, `classes`, `config`, `includes`), `database/`, `docs/screenshots/`, plus `.gitignore` and starter `README.md`), repo setup, `PLAN.md`, branch protection, Projects board, merging PRs, List Books & Search/Filter (#5), planned merge conflict (side A) | `feature/list-search-books`, `feature/title-update-a`, `docs/update-plan`, `docs/plan-project-structure` | 2026-12-15 |
 | Cosino, Mikaela (`@itskaiworks`) | DevOps / Docker Engineer | `Dockerfile`, `docker-compose.yml`, `.env.example` (#1), Categories (Add / List) (#4) | `feature/docker-setup`, `feature/categories` | 2026-12-15 |
 | Cruz, Kim Jasper (`@kimjaspercruz107-bit`) | Database Engineer | `database/init.sql`, seed data, `src/config/db.php` (#2), Add Book (#6) | `feature/database-setup`, `feature/add-book` | 2026-12-15 |
 | Caporal, James Marion (`@Debug401`) | Backend Developer | Edit Book (fetch by ID, pre-filled form, prepared `UPDATE`, validation) (#7) | `feature/edit-book` | 2026-12-15 |
