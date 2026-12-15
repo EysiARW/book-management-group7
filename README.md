@@ -121,7 +121,7 @@ book-management-group7/
 
 | Member | GitHub | Role | Owns | Issues |
 | :--- | :--- | :--- | :--- | :--- |
-| Capoy, Andrei | [@EysiARW](https://github.com/EysiARW) | Project Lead / Repo Maintainer | Repo setup, `PLAN.md`, branch protection, Projects board, Book List + Search/Filter | #5 |
+| Capoy, Andrei | [@EysiARW](https://github.com/EysiARW) | Project Lead / Repo Maintainer | Repo setup, `PLAN.md`, branch protection, Projects board, Book List + Search/Filter, merge conflict (side A) | #5 |
 | Cosino, Mikaela | [@itskaiworks](https://github.com/itskaiworks) | DevOps / Docker Engineer | `Dockerfile`, `docker-compose.yml`, `.env.example`, Categories | #1, #4 |
 | Cruz, Kim Jasper | [@kimjaspercruz107-bit](https://github.com/kimjaspercruz107-bit) | Database Engineer | `init.sql`, seed data, `config/db.php`, Add Book | #2, #6 |
 | Caporal, James Marion | [@Debug401](https://github.com/Debug401) | Backend Developer | Edit Book | #7 |
@@ -129,6 +129,49 @@ book-management-group7/
 | Cosme, Liuri Lien | [@liuriliencosme-hue](https://github.com/liuriliencosme-hue) | QA / Documentation | Delete Book, clean-room QA test, `README.md`, Merge Conflict Log | #8, #10 |
 
 **How we worked:** every change went through its own branch (`feature/...`, `fix/...`, `docs/...`) and a Pull Request with `Closes #<issue>`. `main` is protected: a PR needs at least one approval, and nobody pushes to `main` directly. Reviews followed a ring: Andrei reviews Liuri, Liuri reviews Kian, Kian reviews James, James reviews Kim, Kim reviews Mikaela, and Mikaela reviews Andrei.
+
+## Merge Conflict Log
+
+This was the planned conflict from [PLAN.md](PLAN.md). Andrei and Kian each changed the same line, the page title on line 18 of `src/index.php`, on separate branches.
+
+| Step | What happened |
+| :--- | :--- |
+| 1. Same starting point | Both branches started from `main`, where the title was `<h1>Book Management System</h1>`. |
+| 2. Two edits | Andrei ([PR #22](https://github.com/EysiARW/book-management-group7/pull/22), `feature/title-update-a`) changed it to `Library Book Catalog`. Kian ([PR #26](https://github.com/EysiARW/book-management-group7/pull/26), `feature/title-update-b`) changed it to `Book Management Dashboard`. |
+| 3. First merge | Mikaela approved PR #22 and it was merged first. PR #26 then showed a conflict on that line. |
+| 4. Resolution | Kian pulled `main` into his branch, kept `Library Book Catalog` (the title already on `main`), removed the conflict markers and pushed the fix as commit `7d1ee4e`. GitHub then showed PR #26 with no conflicts. |
+
+Commands used to resolve it:
+
+```bash
+git checkout feature/title-update-b
+git pull origin main
+# CONFLICT (content): Merge conflict in src/index.php
+# open src/index.php, keep <h1>Library Book Catalog</h1>, delete the marker lines
+git add src/index.php
+git commit -m "Resolve merge conflict in src/index.php"
+git push
+```
+
+What Git wrote into `src/index.php` during the conflict:
+
+```text
+<<<<<<< HEAD
+    <h1>Book Management Dashboard</h1>
+=======
+    <h1>Library Book Catalog</h1>
+>>>>>>> f7e597e9b8f73d3e16bd15c881852e2c5462b688
+```
+
+**Before:** the conflict in VS Code (Kian's change on top, `main` below)
+
+![Merge conflict in src/index.php with both titles and the conflict markers](docs/screenshots/conflict-before.png)
+
+**After:** resolved, one title left and no markers
+
+![src/index.php after the fix, keeping Library Book Catalog](docs/screenshots/conflict-after.png)
+
+**Takeaway:** a conflict only blocks the PR that merges second. Pulling `main` into that branch and fixing it there keeps `main` working the whole time.
 
 ## QA Test Results
 
