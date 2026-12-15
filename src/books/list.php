@@ -18,8 +18,14 @@ require_once __DIR__ . '/../classes/BookFinder.php';
 
 $h = static fn(mixed $value): string => htmlspecialchars((string) ($value ?? ''), ENT_QUOTES, 'UTF-8');
 
+// ?q= search term (title or author); ignore anything that is not a plain string
+$searchTerm = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';
+if (mb_strlen($searchTerm) > 100) {
+    $searchTerm = mb_substr($searchTerm, 0, 100);
+}
+
 try {
-    $books = (new BookFinder())->findAll();
+    $books = (new BookFinder())->search($searchTerm);
 } catch (PDOException $e) {
     error_log('Book list failed: ' . $e->getMessage());
     $books = [];
@@ -32,6 +38,15 @@ if (empty($_SESSION['csrf_token'])) {
 }
 $csrfToken = $_SESSION['csrf_token'];
 ?>
+<form method="get" action="/index.php" class="search-bar" role="search">
+    <input type="search" name="q" value="<?= $h($searchTerm) ?>"
+           placeholder="Search by title or author" aria-label="Search by title or author" maxlength="100">
+    <button type="submit" class="btn btn-primary">Search</button>
+    <?php if ($searchTerm !== ''): ?>
+        <a class="btn btn-secondary" href="/index.php">Clear</a>
+    <?php endif; ?>
+</form>
+
 <div class="table-wrapper">
     <table>
         <thead>

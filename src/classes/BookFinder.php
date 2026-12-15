@@ -36,8 +36,31 @@ class BookFinder
      */
     public function findAll(): array
     {
-        $stmt = $this->pdo->prepare(self::BASE_SELECT . ' ORDER BY b.title ASC, b.id ASC');
-        $stmt->execute();
+        return $this->search('');
+    }
+
+    /**
+     * Fetch books whose title or author contains $term (case-insensitive).
+     * An empty term returns every book.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function search(string $term): array
+    {
+        $sql    = self::BASE_SELECT;
+        $params = [];
+
+        $term = trim($term);
+        if ($term !== '') {
+            // Escape LIKE wildcards so a search for "100%" matches the text, not everything
+            $like = '%' . addcslashes($term, '%_\\') . '%';
+            $sql .= ' WHERE (b.title LIKE :title_term OR b.author LIKE :author_term)';
+            $params[':title_term']  = $like;
+            $params[':author_term'] = $like;
+        }
+
+        $stmt = $this->pdo->prepare($sql . ' ORDER BY b.title ASC, b.id ASC');
+        $stmt->execute($params);
 
         return $stmt->fetchAll();
     }
