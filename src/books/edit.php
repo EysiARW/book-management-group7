@@ -6,13 +6,12 @@ session_start();
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../classes/BookUpdater.php';
 
-if (!isset($pdo) || !$pdo instanceof PDO) {
-    if (isset($conn) && $conn instanceof PDO) {
-        $pdo = $conn;
-    } else {
-        http_response_code(500);
-        exit('Database connection is not available.');
-    }
+try {
+    $pdo = Database::getConnection();
+} catch (Throwable $e) {
+    error_log('Database connection failed: ' . $e->getMessage());
+    http_response_code(500);
+    exit('Database connection is not available.');
 }
 
 if (empty($_SESSION['csrf_token'])) {
