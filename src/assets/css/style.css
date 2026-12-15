@@ -1,0 +1,178 @@
+/* ==========================================================
+   Book Management System - style.css
+   Owner: Kian (feature/ui-layout-css)
+   ========================================================== */
+
+/* ===== 1. Base layout, navbar, footer ===== */
+:root {
+    --primary: #1f4e79;
+    --primary-dark: #163a5a;
+    --secondary: #5f6b7a;
+    --danger: #c0392b;
+    --danger-dark: #992d22;
+    --success-bg: #e3f6e8;
+    --success-text: #1b6b34;
+    --error-bg: #fde8e6;
+    --error-text: #a12a1f;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #d5dbe3;
+    --text: #1f2933;
+    --muted: #6b7785;
+    --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+a { color: var(--primary); }
+
+.navbar { background: var(--primary); color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
+.navbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.brand { color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-links a {
+    color: #dce8f5;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+.nav-links a:hover { background: rgba(255,255,255,.15); color: #fff; }
+.nav-links a.active { background: #fff; color: var(--primary); font-weight: 600; }
+
+.container { width: 100%; max-width: 1100px; margin: 24px auto; padding: 0 16px; flex: 1; }
+
+.site-footer { text-align: center; padding: 16px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); background: var(--card); }
+.site-footer p { margin: 0; }
+
+/* ===== 2. Tables, search bar and buttons ===== */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.page-header h1, .page-header h2 { margin: 0; }
+
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.search-bar input[type="text"],
+.search-bar input[type="search"],
+.search-bar select {
+    flex: 1 1 180px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #fff;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+thead th { background: #e8eef5; font-size: .9rem; text-transform: uppercase; letter-spacing: .03em; color: #33475b; }
+tbody tr:hover { background: #f7fafd; }
+tbody tr:last-child td { border-bottom: 0; }
+td.actions, .actions { white-space: nowrap; }
+.actions form { display: inline; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+
+.empty-state { text-align: center; color: var(--muted); padding: 24px; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #e8eef5; color: #33475b; font-size: .85rem; }
+
+.btn, button {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    background: var(--primary);
+}
+.btn:hover, button:hover { background: var(--primary-dark); }
+.btn-primary { background: var(--primary); }
+.btn-secondary { background: var(--secondary); }
+.btn-secondary:hover { background: #48525f; }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: var(--danger-dark); }
+.btn-sm { padding: 4px 10px; font-size: .85rem; }
+
+/* ===== 3. Forms, validation errors and alerts ===== */
+.form-card,
+main form:has(label) {
+    max-width: 560px;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.form-group { margin-bottom: 14px; }
+label { display: block; margin-bottom: 4px; font-weight: 600; }
+
+input[type="text"], input[type="number"], input[type="search"],
+input[type="email"], input[type="password"], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(31, 78, 121, .35);
+    border-color: var(--primary);
+}
+
+/* Added by validation.js */
+input.invalid, select.invalid, textarea.invalid { border-color: var(--danger); background: #fff8f7; }
+.field-error { margin: 4px 0 0; color: var(--error-text); font-size: .875rem; }
+
+.form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.alert { padding: 12px 16px; margin-bottom: 16px; border-radius: var(--radius); border: 1px solid transparent; }
+.alert-success { background: var(--success-bg); color: var(--success-text); border-color: #bfe5c9; }
+.alert-error { background: var(--error-bg); color: var(--error-text); border-color: #f4c1bc; }
+
+@media (max-width: 600px) {
+    th, td { padding: 8px 10px; font-size: .9rem; }
+    .navbar-inner { flex-direction: column; align-items: flex-start; }
+}
