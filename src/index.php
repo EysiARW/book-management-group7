@@ -15,7 +15,7 @@ $pageTitle = 'Books';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="page-header">
-    <h1>Book Management System</h1>
+    <h1>Book Management Dashboard</h1>
     <a class="btn btn-primary" href="/books/add.php">Add Book</a>
 </div>
 <?php
