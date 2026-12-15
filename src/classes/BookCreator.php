@@ -48,6 +48,14 @@ class BookCreator
     }
 
     /**
+     * All categories (id + name) for the Add Book dropdown, sorted by name.
+     */
+    public function getCategories(): array
+    {
+        return $this->pdo->query('SELECT id, name FROM categories ORDER BY name')->fetchAll();
+    }
+
+    /**
      * True if a book with this ISBN is already saved.
      * Lets the Add Book page show a friendly message instead of a database error.
      */
