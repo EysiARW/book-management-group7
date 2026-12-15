@@ -16,7 +16,7 @@
 | Cosino, Mikaela (`@itskaiworks`) | DevOps / Docker Engineer | `Dockerfile`, `docker-compose.yml`, `.env.example` (#1), Categories (Add / List) (#4) | `feature/docker-setup`, `feature/categories` | 2026-12-15 |
 | Cruz, Kim Jasper (`@kimjaspercruz107-bit`) | Database Engineer | `database/init.sql`, seed data, `src/config/db.php` (#2), Add Book (#6) | `feature/database-setup`, `feature/add-book` | 2026-12-15 |
 | Caporal, James Marion (`@Debug401`) | Backend Developer | Edit Book (fetch by ID, pre-filled form, prepared `UPDATE`, validation) (#7) | `feature/edit-book` | 2026-12-15 |
-| Altano, Kian (`@kianzast123-create`) | Frontend / UI Developer | Shared layout (`header.php`/`footer.php`), CSS styling (#3), client-side JS validation (#9) | `feature/ui-layout-css`, `feature/form-validation`, `feature/title-update-b` | 2026-12-15 |
+| De Leon, Kian (`@kianzast123-create`) | Frontend / UI Developer | Shared layout (`header.php`/`footer.php`), CSS styling (#3), client-side JS validation (#9) | `feature/ui-layout-css`, `feature/form-validation`, `feature/title-update-b` | 2026-12-15 |
 | Cosme, Liuri Lien (`@liuriliencosme-hue`) | QA / Documentation | Delete Book w/ confirmation prompt (#8), QA testing, `README.md` & Merge Conflict Log (#10) | `feature/delete-book`, `docs/readme-final` | 2026-12-15 |
 
 ## Team Agreements
@@ -29,4 +29,4 @@
 - **Communication:** Team group chat for task updates, PR review requests, and merge announcements; members post in the chat when their PR is opened, reviewed, or merged, and move their own Issue card on the Projects board.
 - **PR Review Ring:** `@EysiARW` reviews `@liuriliencosme-hue` → `@liuriliencosme-hue` reviews `@kianzast123-create` → `@kianzast123-create` reviews `@Debug401` → `@Debug401` reviews `@kimjaspercruz107-bit` → `@kimjaspercruz107-bit` reviews `@itskaiworks` → `@itskaiworks` reviews `@EysiARW`.
 - **Database & Security rule:** All SQL queries must use PDO prepared statements; `.env` is strictly gitignored and never committed; DB host inside Docker is `db`.
-- **Planned Merge Conflict:** Andrei Capoy (`@EysiARW`) and Kian Altano (`@kianzast123-create`) will create, resolve, and document a merge conflict in `src/index.php` under `README.md` → **Merge Conflict Log**.
+- **Planned Merge Conflict:** Andrei Capoy (`@EysiARW`) and Kian De Leon (`@kianzast123-create`) will create, resolve, and document a merge conflict in `src/index.php` under `README.md` → **Merge Conflict Log**.
