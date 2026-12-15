@@ -1,0 +1,67 @@
+/* ==========================================================
+   Book Management System - style.css
+   Owner: Kian (feature/ui-layout-css)
+   ========================================================== */
+
+/* ===== 1. Base layout, navbar, footer ===== */
+:root {
+    --primary: #1f4e79;
+    --primary-dark: #163a5a;
+    --secondary: #5f6b7a;
+    --danger: #c0392b;
+    --danger-dark: #992d22;
+    --success-bg: #e3f6e8;
+    --success-text: #1b6b34;
+    --error-bg: #fde8e6;
+    --error-text: #a12a1f;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #d5dbe3;
+    --text: #1f2933;
+    --muted: #6b7785;
+    --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+a { color: var(--primary); }
+
+.navbar { background: var(--primary); color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
+.navbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.brand { color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-links a {
+    color: #dce8f5;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+.nav-links a:hover { background: rgba(255,255,255,.15); color: #fff; }
+.nav-links a.active { background: #fff; color: var(--primary); font-weight: 600; }
+
+.container { width: 100%; max-width: 1100px; margin: 24px auto; padding: 0 16px; flex: 1; }
+
+.site-footer { text-align: center; padding: 16px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); background: var(--card); }
+.site-footer p { margin: 0; }
